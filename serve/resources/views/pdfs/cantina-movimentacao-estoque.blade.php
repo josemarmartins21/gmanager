@@ -58,10 +58,10 @@
                     <td class="col-stock">{{ $stockMovement->total_units }}</td>
                     <td class="col-stock">{{ $stockMovement->box_qty  }}</td>
                     <td class="col-preco-caixa"><x-dashboard.price-format :value="$stockMovement->prod_box_price" /></td>
-                    <td class="col-produto"> {{ date('d/m/Y') }} <td>
+                    <td class="col-produto"> {{ $stockMovement->created_at->format('d/m/Y') }} </td>
                 </tr>
 
-                @if ($loop->index === 9)
+                @if ($loop->index === 11)
                     @break {{-- Limita a exibição a 10 linhas --}}
                 @endif
             @endforeach
