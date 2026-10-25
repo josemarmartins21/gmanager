@@ -1,58 +1,232 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💼 GManager — Sistema de Gestão Comercial e Controle de Estoque
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="300" alt="Laravel Logo">
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-%5E8.3-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP Version">
+  <img src="https://img.shields.io/badge/Laravel-11%2B%20%2F%2013-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel Version">
+  <img src="https://img.shields.io/badge/TailwindCSS-v3%2Fv4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS">
+  <img src="https://img.shields.io/badge/Alpine.js-v3-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=white" alt="Alpine.js">
+  <img src="https://img.shields.io/badge/Vite-v5-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Database-SQLite%20%7C%20MySQL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="Database">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Visão Geral
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O **GManager** é uma aplicação web fullstack corporativa para controle gerencial de estoque, registro de movimentações, ponto de venda (PDV), fluxo de pedidos e controle de permissões de acesso baseado em papéis (RBAC).
 
-## Learning Laravel
+Construído sobre o ecossistema moderno do **Laravel**, o sistema oferece interface dinâmica com **Blade**, **Tailwind CSS**, e **SweetAlert2**, além de relatórios imprimíveis em PDF via **DomPDF**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Principais Módulos
+- 📦 **Cadastro de Produtos & Categorias**: Gestão completa de inventário com SKU, preços de custo e venda.
+- 🔄 **Movimentações de Estoque**: Registro rastreado de entradas e saídas de mercadorias.
+- 🛒 **Vendas & PDV**: Carrinho de itens de venda, totalização automática e controle de status de pagamento (Pendente / Pago).
+- 📄 **Exportação e Relatórios em PDF**: Emissão de documentos e comprovantes gerenciais.
+- 🗑️ **Lixeira Inteligente (Soft Deletes)**: Gestão de itens excluídos com restauração individual/em massa e expurgo definitivo para produtos, vendas e movimentações.
+- 🛡️ **Painel Administrativo & Controle de Acesso**: Gerenciamento de usuários, atribuição de cargos e sincronização granular de permissões (via Spatie Permission).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🚀 Stack Tecnológica
 
-## Agentic Development
+| Camada | Tecnologia | Detalhes |
+| :--- | :--- | :--- |
+| **Backend** | PHP 8.3+ / Laravel | Framework robusto com arquitetura MVC, Service Providers e Eloquent ORM |
+| **Autenticação & ACL** | Laravel Breeze & Spatie Permission | Autenticação segura de sessão e controle de permissões por roles/policies |
+| **Frontend** | Blade + Tailwind CSS | UI moderna, responsiva, com validações reativas e modais assíncronos |
+| **Alertas & Notificações** | SweetAlert2 | Feedback visual aprimorado para ações do usuário |
+| **Relatórios** | Barryvdh Laravel DomPDF | Renderização server-side de relatórios e faturas em PDF |
+| **Build Tool** | Vite | Compilação ultrarrápida de assets com Hot Module Replacement (HMR) |
+| **Banco de Dados** | MySQL | Flexível via variáveis de ambiente |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
+
+## 📋 Pré-requisitos
+
+Antes de iniciar, certifique-se de possuir em seu ambiente de desenvolvimento:
+
+- **PHP** >= 8.3 com as seguintes extensões ativas:
+  - `pdo`, `pdo_sqlite` (ou `pdo_mysql`), `mbstring`, `openssl`, `xml`, `curl`, `gd`, `fileinfo`
+- **Composer** >= 2.2+
+- **Node.js** >= 18.x e **npm** >= 9.x
+- **Git**
+
+---
+
+## ⚡ Instalação Rápida (Recomendado)
+
+O projeto conta com scripts automatizados no `composer.json` que executam todas as etapas de inicialização com poucos comandos:
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone o repositório e acesse a pasta
+git clone https://github.com/josemarmartins21/gmanager.git
+cd serve
 
-php artisan boost:install
+# 2. Execute a rotina de setup automatizado
+composer run setup
+
+# 3. Popule o banco de dados com dados iniciais e permissões
+php artisan db:seed
+
+# 4. Inicie o servidor unificado de desenvolvimento
+composer run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+A aplicação estará acessível em: **[http://localhost:8000](http://localhost:8000)**.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🛠️ Instalação Passo a Passo Manual
 
-## Code of Conduct
+Caso prefira configurar cada etapa individualmente:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clonar o projeto e instalar dependências PHP
+```bash
+git clone https://github.com/josemarmartins21/gmanager.git
+cd serve
+composer install
+```
 
-## Security Vulnerabilities
+### 2. Instalar dependências de Frontend
+```bash
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Configurar Variáveis de Ambiente
+Copie o arquivo de exemplo `.env.example` para `.env`:
 
-## License
+```bash
+# No Windows (PowerShell):
+copy .env.example .env
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# No Linux/macOS:
+cp .env.example .env
+```
+
+Gere a chave de criptografia da aplicação:
+```bash
+php artisan key:generate
+```
+
+### 4. Configurar o Banco de Dados
+
+Por padrão, a aplicação está configurada para usar **SQLite**. Se desejar manter o SQLite, crie o arquivo do banco caso ainda não exista:
+
+```bash
+# Windows (PowerShell)
+if (-not (Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite }
+
+# Linux / macOS
+touch database/database.sqlite
+```
+
+> **Nota:** Para usar **MySQL**, edite o arquivo `.env`:
+> ```env
+> DB_CONNECTION=mysql
+> DB_HOST=127.0.0.1
+> DB_PORT=3306
+> DB_DATABASE=gmanager
+> DB_USERNAME=root
+> DB_PASSWORD=sua_senha
+> ```
+
+### 5. Executar Migrações e Seeders
+Crie as tabelas e popule os perfis, permissões, categorias, produtos e o usuário administrador padrão:
+
+```bash
+php artisan migrate --seed
+```
+
+### 6. Compilar os Assets de Frontend
+Para ambiente de produção ou primeira carga:
+```bash
+npm run build
+```
+
+---
+
+## 🏃‍♂️ Boot da Aplicação (Ambiente de Desenvolvimento)
+
+### Opção A: Execução Unificada (Tudo em um único terminal)
+O comando abaixo usa o `concurrently` para subir o servidor HTTP, o listener de filas, o monitor de logs em tempo real e o Vite simultaneamente:
+
+```bash
+composer run dev
+```
+
+Este comando inicia:
+- 🌐 **Server**: `php artisan serve` (Porta `8000`)
+- ⚙️ **Queue**: `php artisan queue:listen` (Processamento de filas)
+- 📝 **Logs**: `php artisan pail` (Streaming de logs)
+- ⚡ **Vite**: `npm run dev` (HMR e build dinâmico de CSS/JS)
+
+---
+
+### Opção B: Execução Manual (Terminais separados)
+
+Se preferir monitorar cada serviço de forma independente:
+
+**Terminal 1 — Servidor Laravel:**
+```bash
+php artisan serve
+```
+
+**Terminal 2 — Servidor Vite (HMR):**
+```bash
+npm run dev
+```
+
+**Terminal 3 (Opcional) — Fila de Tarefas:**
+```bash
+php artisan queue:listen --tries=1 --timeout=0
+```
+
+---
+
+## 🔐 Credenciais de Acesso (Seeders)
+
+Após rodar `php artisan db:seed`, o sistema estará pré-configurado com a seguinte conta de acesso administrativo:
+
+| Campo | Valor |
+| :--- | :--- |
+| **URL de Login** | `http://localhost:8000/login` |
+| **E-mail** | `josemar@email.com` |
+| **Senha** | `password` |
+| **Perfil (Role)** | `admin` (com acesso completo ao `/admin/dashboard`) |
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/       # Controllers de Produtos, Vendas, Categorias, Estoque, PDFs, etc.
+│   │   └── Requests/          # Form Requests com regras de validação
+│   └── Models/                # Entidades Eloquent (Product, Sale, StockMovement, User, Role, etc.)
+├── database/
+│   ├── factories/             # Model Factories para geração de dados falsos
+│   ├── migrations/            # Definição das tabelas e relacionamentos do banco de dados
+│   └── seeders/               # Seeders de permissões, cargos, usuários e inventário inicial
+├── resources/
+│   ├── css/                   # Estilos globais Tailwind CSS
+│   ├── js/                    # Scripts Alpine.js, SweetAlert e Bootstrap front-end
+│   └── views/                 # Templates Blade organizados por módulos
+├── routes/
+│   ├── web.php                # Rotas da aplicação web e do painel admin
+│   ├── auth.php               # Rotas de autenticação (Breeze)
+│   └── api.php                # Endpoints de API caso aplicável
+├── storage/                   # Logs da aplicação, relatórios e arquivos temporários
+└── vite.config.js             # Configuração do Vite com plugin Laravel e Tailwind
+```
+
+---
+
+## 📄 Licença
+
+Este projeto é desenvolvido sob os termos da licença [MIT](https://opensource.org/licenses/MIT).

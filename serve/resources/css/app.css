@@ -132,7 +132,7 @@
     }
 
     div#link-container {
-        @apply p-1.5 mb-20 md:gap-2.5 flex flex-col items-center;
+        @apply p-1.5 md:pt-4 lg:p-1.5 mb-20 md:gap-2.5 flex flex-col items-center;
     }
 
     div#link-container a.link-nav {

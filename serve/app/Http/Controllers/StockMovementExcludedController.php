@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Factories\RecycleFactory;
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Strategies\Recycles\Contracts\RecycleInterface;
 use App\Trait\PermissionTrait;
-use Illuminate\Support\Facades\Gate;
 
 class StockMovementExcludedController extends Controller
 {

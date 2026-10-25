@@ -109,17 +109,7 @@
                         request()->routeIs('sales-recycle.index') || 
                         request()->routeIs('products-recycle.index') " 
                     >
-                        @session ('hasExcludedResources') 
-                            <i 
-                                @class([
-                                    'fa-solid fa-trash-can' => session()->get('hasExcludedResources'), 
-                                    'fa-solid fa-trash-can' => ! session()->get('hasExcludedResources'),
-                                ])
-
-                            ></i> Reciclagem
-                        @else   
-                            <i class="fa-solid fa-trash-can"></i> Reciclagem 
-                        @endsession
+                       <i class="fa-solid fa-trash"></i> Reciclagem 
                         
                     </x-dashboard.link-nav>
                 </x-dashboard.link-nav-container>
