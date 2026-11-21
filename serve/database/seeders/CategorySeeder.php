@@ -28,7 +28,9 @@ class CategorySeeder extends Seeder
             ], [
                 'name' => 'Sumo'
             ], [
-                'name' => 'Outra'
+                'name' => 'Quente'
+            ], [
+                'name' => 'Outra',
             ]
         ]);
     }
