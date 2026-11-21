@@ -79,10 +79,19 @@ class SaleService implements SaleInterface
                 ]);
 
                 foreach ($saleItems as $item) {
+                    $sufixName = $product->volume < 2 ? ' litro' : 'ml';
+
+
+
                     $sale->saleItems()->create([
                         'qty' => $item['qty'],
-                        'product_name' => $products[$item['product_id']]->name,
-                        'product_id' => $products[$item['product_id']]->id,
+                        'product_name' => $products[$item['product_id']]->name
+                        . ' de '. number_format(
+                            $products[$item['product_id']]->volume,
+                            1,
+                            '.', 
+                            ',', 
+                            ) . $sufixName,
                         'product_price' => $products[$item['product_id']]->price,
                         'subtotal' => $item['qty'] * $products[$item['product_id']]->price,
                     ]);

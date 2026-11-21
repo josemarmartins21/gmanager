@@ -64,6 +64,15 @@
                 <x-dashboard.form-input type="number" value="{{ old('min_stock') }}" name="min_stock" id="min_stock" placeholder="Número mínimo de estoque *" min="3"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('min_stock')" class="mt-2" />
             </x-dashboard.input-container>
+            
+            <x-dashboard.input-container>
+                <x-dashboard.form-label for="volume">
+                   Volume (opcional)
+                </x-dashboard.form-label>
+
+                <x-dashboard.form-input type="number" value="{{ old('volume') }}" name="volume" id="volume" placeholder="Volume em ml " min="50" max="1500"></x-dashboard.form-input>
+                <x-input-error :messages="$errors->get('volume')" class="mt-2" />
+            </x-dashboard.input-container>
 
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="bairro_id">
