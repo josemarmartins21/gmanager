@@ -68,7 +68,7 @@ class ProductService implements ProductInterface
     {
         try {
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume']);
+            $data['volume'] = $this->convertMiliToLiters($data['volume'] ?? 0);
 
             $product->updateOrFail([
                 'name' => Str::ucwords($data['name']),
@@ -93,7 +93,7 @@ class ProductService implements ProductInterface
     {
         try {
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume']);
+            $data['volume'] = $this->convertMiliToLiters($data['volume'] ?? 0);
 
             return Product::query()->create([
                 'name' => Str::ucwords($data['name']),
