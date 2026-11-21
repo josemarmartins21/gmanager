@@ -13,6 +13,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use ValueError;
 
 class StockMovementService implements StockMovementInterface
@@ -62,13 +63,21 @@ class StockMovementService implements StockMovementInterface
                 $qty = $boxQty ? $boxQty * $unitsPerBox : $totUnits;
                 $this->updateStock($data['type'], $product, $qty);
 
+                $sufixName = $product->volume < 2 ? ' litro' : 'ml';
+
                 StockMovement::create([
                     'type' => $data['type'],
                     'box_qty' => $boxQty,
                     'units_per_box' => $unitsPerBox,
-                    'note' => $data['note'],
+                    'note' => Str::ucfirst(Str::trim($data['note'])),
                     'total_units' => $qty,
-                    'product_name' => $product->name,
+                    'product_name' => $product->name
+                        . ' de '. number_format(
+                            $product->volume,
+                            1,
+                            '.', 
+                            ',', 
+                            ) . $sufixName,
                     'product_id' => $product->id,
                     'box_price' => $boxPrice,
                     'user_id' => Auth::user()->id,

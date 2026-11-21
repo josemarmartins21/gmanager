@@ -5,6 +5,9 @@ namespace App\Services\products;
 use App\Models\Product;
 use App\Services\products\contracts\ProductInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use LogicException;
 
 class ProductService implements ProductInterface
@@ -22,6 +25,7 @@ class ProductService implements ProductInterface
                 'min_stock',
                 'created_at',
                 'box_price',
+                'volume',
             ];
             
             $product = Product::select($attributes)
@@ -30,8 +34,12 @@ class ProductService implements ProductInterface
 
             return $product;
 
-        } catch (\Throwable) {
-            throw new \Exception("Não foi possível carregar a lista de produtos. Por favor, tente novamente.");
+        } catch (\Throwable $th) {
+            Log::error('Erro ao criar producto', [
+                'message' => $th->getMessage(),
+            ]);
+
+            throw new \Exception('Não foi possível carregar a lista de produtos. Por favor, tente novamente.');
         }
     }
 
@@ -59,16 +67,23 @@ class ProductService implements ProductInterface
     public function update(Product $product, $data = []): void
     {
         try {
-            
+
+            $data['volume'] = $this->convertMiliToLiters($data['volume']);
+
             $product->updateOrFail([
-                'name' => $data['name'],
+                'name' => Str::ucwords($data['name']),
                 'price' => $data['price'],
                 'box_price' => $data['box_price'],
                 'min_stock' => $data['min_stock'],
                 'category_id' => $data['category_id'],
+                'volume' => $data['volume'],
             ]);
 
-        } catch (\Throwable) {
+        } catch (\Throwable $th) {
+            Log::error('Erro ao actualizar producto', [
+                'message' => $th->getMessage(),
+            ]);
+
             throw new \Exception("Não foi possível actualizar o produto. Por favor, tente novamente.");
             
         }
@@ -78,19 +93,35 @@ class ProductService implements ProductInterface
     {
         try {
 
-            return Product::create([
-                'name' => $data['name'],
+            $data['volume'] = $this->convertMiliToLiters($data['volume']);
+
+            return Product::query()->create([
+                'name' => Str::ucwords($data['name']),
                 'price' => $data['price'],
                 'box_price' => $data['box_price'],
                 'current_stock' => $data['current_stock'] ?? 0,
                 'min_stock' => $data['min_stock'],
                 'category_id' => $data['category_id'],
-                /* 'user_id' => Auth::user()->id, */
+                'volume' => $data['volume'],
+                'user_id' => Auth::user()->id,
             ]);
 
         } catch (\Throwable $th) {
-            throw new \Exception($th->getMessage()/* 'Não foi possível guardar o produto. Por favor, tente novamente.' */);
+            Log::error('Erro ao criar producto', [
+                'message' => $th->getMessage(),
+            ]);
+
+            throw new \Exception('Não foi possível guardar o produto. Por favor, tente novamente.');
         }
+    }
+
+    private function convertMiliToLiters(int $qty): float | int
+    {
+        if ($qty < 1000) return $qty;
+
+        $qty = (float) $qty;
+             
+        return  $qty / 1000;
     }
 
     public function delete(Product $product): void

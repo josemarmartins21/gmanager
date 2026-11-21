@@ -25,8 +25,9 @@ class CategorySeeder extends Seeder
                 'name' => 'Vinho',
             ], [
                 'name' => 'Cigarro'
-            ],
-            [
+            ], [
+                'name' => 'Sumo'
+            ], [
                 'name' => 'Outra'
             ]
         ]);

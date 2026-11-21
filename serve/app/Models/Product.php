@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['name', 'price', 'box_price', 'current_stock', 'min_stock', 'category_id', 'user_id'])]
+#[Fillable(['name', 'price', 'box_price', 'current_stock', 'min_stock', 'category_id', 'user_id', 'volume'])]
 class Product extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductFactory> */

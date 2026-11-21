@@ -2,6 +2,7 @@
     'items' => [],
     'description' => null,
     'title' => null,
+    'categories' => null,
 ])
 
 <div class="overflow-x-auto">
@@ -11,8 +12,26 @@
     
             <h2 class="text-2xl font-semibold">{{ $title }}</h2>   
         </div>
+
+        <div class="text-black pb-4">
+            <form action="{{ route('home') }}" method="GET"> 
+                @csrf
+
+                <select name="category" class="rounded-xl mr-2">
+                    <option @selected(true)>Selecionar Categoria</option>
+
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->name }}">{{ $category->name }}</option>
+                    @endforeach
+                </select>
+
+                <x-dashboard.form-btn>
+                    Filtrar
+                </x-dashboard.form-btn>
+            </form>
+        </div>
     
-        <div class="dark:bg-[var(--dark-fundo-card)] sm:rounded-[15px]">
+        <div class=" overflow-y-auto h-[250px] dark:bg-[var(--dark-fundo-card)] sm:rounded-[15px]">
             @forelse ($items as $index => $item)
             
                 <div class="item-raking">

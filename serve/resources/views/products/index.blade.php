@@ -17,7 +17,7 @@
                             :data="$product"
                         >
                             <x-slot:header>
-                                <h3 class="text-2xl font-semibold">{{ $product->name }}</h3>
+                                <h3 class="text-2xl font-semibold">{{ $product->name . ' - ' . number_format($product->volume, 1,'.', ',', ) }}{{ $product->volume < 2 ? ' litro' : 'ml'}}</h3>
                             </x-slot:header>
     
                             <x-slot:body>

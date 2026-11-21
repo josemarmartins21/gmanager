@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\StockMovement;
@@ -14,13 +15,19 @@ class HomeController extends Controller
     /**
      * Handle the incoming request.
      */
-    public function __invoke()
+    public function __invoke(Request $request)
     {
+        $validated = $request->validate([
+            'category' => 'nullable|string',
+        ]);
+
         $financial = self::financialSummary();
-        $topProducts = self::topProducts();
+        $topProducts = self::topProducts($validated['category'] ?? 'cerveja');
         $this->hasExcludedResources();
 
-        return view('welcome', compact('financial', 'topProducts'));
+        $categories = Category::all();
+
+        return view('welcome', compact('financial', 'topProducts', 'categories'));
     }
 
     public function hasExcludedResources(): void
@@ -68,7 +75,7 @@ class HomeController extends Controller
         ];
     }
 
-    private static function topProducts(int $limit = 3): array
+    private static function topProducts(string $filter): array
     {
         $products = Product::query()
             ->select([
@@ -77,11 +84,12 @@ class HomeController extends Controller
                 DB::raw('SUM(sale_items.qty) as total_sold')
             ])
             ->join('sale_items', 'products.id', '=', 'sale_items.product_id')
+            ->join('categories', 'categories.id', '=', 'products.category_id')
             ->whereMonth('sale_items.created_at', now()->month)
             ->whereYear('sale_items.created_at', now()->year)
+            ->where('categories.name', $filter)
             ->groupBy('products.id', 'products.name')
             ->orderByDesc('total_sold')
-            ->limit($limit)
             ->get();
 
         $grandTotal = $products->sum('total_sold');

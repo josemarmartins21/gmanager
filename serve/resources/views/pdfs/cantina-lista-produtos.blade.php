@@ -32,6 +32,7 @@
                 <th>Descrição</th>
                 <th>Estoque Actual</th>
                 <th>Preço Unit.</th>
+                <th>Volume</th>
                 <th>Preço da Caixa</th>
             </tr>
         </thead>
@@ -50,12 +51,13 @@
                     <td class="col-produto">{{ $product->name }}</td>
                     <td class="col-stock">{{ $product->current_stock }}</td>
                     <td class="col-preco">{{ number_format($product->price, 2, ',', '.') }} Kz</td>
+                    <td class="col-preco">{{ $product->volume }}</td>
                     <td class="col-preco-caixa">{{ number_format($product->box_price, 2, ',', '.') }} Kz</td>
                 </tr>
             @endforeach
 
             <tr class="linha-total">
-                <td colspan="3">Valor Total em Estoque</td>
+                <td colspan="4">Valor Total em Estoque</td>
                 <td class="valor-monetario">KZ {{ number_format($totalStockValue, 2, ',', '.') }}Kz</td>
             </tr>
         </tbody>
