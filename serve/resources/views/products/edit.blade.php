@@ -41,7 +41,7 @@
            
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="box_price">
-                    Preço da Caixa(Grade)
+                    Preço da Caixa (Grade)
                 </x-dashboard.form-label>
 
                 <x-dashboard.form-input type="number" value="{{ old('box_price', $product->box_price) }}" name="box_price" id="box_price" placeholder="Preço da caixa(Grade) *" min="500"></x-dashboard.form-input>
@@ -58,14 +58,16 @@
                 <x-input-error :messages="$errors->get('min_stock')" class="mt-2" />
             </x-dashboard.input-container>
 
-            <x-dashboard.input-container>
-                <x-dashboard.form-label for="volume">
-                   Volume (opcional)
-                </x-dashboard.form-label>
+            @if (strtolower($product->category->name) != strtolower('cigarro'))
+                <x-dashboard.input-container>
+                    <x-dashboard.form-label for="volume">
+                    Volume (opcional)
+                    </x-dashboard.form-label>
 
-                <x-dashboard.form-input type="number" value="{{ old('volume') }}" name="volume" id="volume" placeholder="Volume em ml " value="{{ $product->volume }}" min="50" max="1500"></x-dashboard.form-input>
-                <x-input-error :messages="$errors->get('volume')" class="mt-2" />
-            </x-dashboard.input-container>
+                    <x-dashboard.form-input type="number" value="{{ old('volume') }}" name="volume" id="volume" placeholder="Volume em ml " value="{{ $product->volume }}" max="1500"></x-dashboard.form-input>
+                    <x-input-error :messages="$errors->get('volume')" class="mt-2" />
+                </x-dashboard.input-container>
+            @endif
 
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="bairro_id">

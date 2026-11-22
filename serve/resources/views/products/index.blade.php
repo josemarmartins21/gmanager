@@ -17,16 +17,27 @@
                             :data="$product"
                         >
                             <x-slot:header>
-                                <h3 class="text-2xl font-semibold">{{ $product->name . ' - ' . number_format($product->volume, 1,'.', ',', ) }}{{ $product->volume < 2 ? ' litro' : 'ml'}}</h3>
+                                <h3 class="text-2xl font-semibold">{{ $product->name }}</h3>
                             </x-slot:header>
     
                             <x-slot:body>
                                 <ul>
                                     <li class="text-3xl mb-1  text-zinc-100"><x-dashboard.price-format :value="$product->price" /></li>
-                                    <li @class([
-                                        'text-zinc-400' => !$product->current_stock < $product->min_stock,
-                                        'text-red-700' => $product->current_stock < $product->min_stock
-                                    ])>{{ $product->current_stock }} uni. </li>
+                                    <li>
+                                        @if ($product->volume > 0)
+                                            {{ number_format(
+                                                $product->volume, $product->volume < 2 ? 1 : 0,'.', ','
+                                            ) }}{{ $product->volume < 2 ? ' litro' : 'ml'}} |
+                                            
+                                        @endif
+
+                                        <span @class([
+                                                'text-zinc-400' => $product->current_stock >= $product->min_stock,
+                                                'text-red-700' => $product->current_stock < $product->min_stock
+                                        ]) >
+                                            {{ $product->current_stock }} uni. 
+                                        </span>
+                                    </li>
                                 </ul>
                             </x-slot:body>
     

@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\StockMovement;
 use App\Services\StockMovement\Contracts\StockMovementInterface;
 use App\Trait\PermissionTrait;
+use Illuminate\Http\Request;
 
 class StockMovementController extends Controller
 {
@@ -60,12 +61,12 @@ class StockMovementController extends Controller
     {
         try {
             $this->hasAuthorization('actualizar estoque');
-
+            
             $validated = $request->validated();
             
             $this->stockMovement->save($validated);
 
-            return redirect(route('stock-movements.index'))->with('success', 'Estoque actualizado com sucesso!');
+            return back()->with('success', 'Estoque actualizado com sucesso!');
 
         } catch (\Exception $th) {
             return back()->withInput()->with('error', $th->getMessage());
