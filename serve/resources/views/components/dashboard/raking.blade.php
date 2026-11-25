@@ -14,20 +14,20 @@
         </div>
 
         <div class="text-black pb-4">
-            <form action="{{ route('home') }}" method="GET"> 
+            <form action="{{ route('home') }}" method="GET" class="flex flex-col gap-3"> 
                 @csrf
 
-                <select name="category" class="rounded-xl mr-2">
+                <select name="category" class="w-full rounded-xl mr-2">
                     <option @selected(true)>Selecionar Categoria</option>
 
                     @foreach ($categories as $category)
                         <option value="{{ $category->name }}">{{ $category->name }}</option>
                     @endforeach
                 </select>
-
-                <x-dashboard.form-btn>
+                    
+                <button type="submit" class="rounded-xl p-2 text-black bg-white font-bold cursor-pointer active:scale-[0.98] sm:w-52 inline-block sm:inline">
                     Filtrar
-                </x-dashboard.form-btn>
+                </button>
             </form>
         </div>
     
