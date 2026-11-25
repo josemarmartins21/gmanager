@@ -64,10 +64,10 @@
                     Volume (opcional)
                     </x-dashboard.form-label>
 
-                <x-dashboard.form-input type="number" value="{{ old('volume') }}" name="volume" id="volume" placeholder="Volume em ml " value="{{ $product->volume > 0 ? $product->volume : '' }}" min="50" max="1500"></x-dashboard.form-input>
-                <x-input-error :messages="$errors->get('volume')" class="mt-2" />
-            </x-dashboard.input-container>
-
+                    <x-dashboard.form-input type="number" value="{{ old('volume') }}" name="volume" id="volume" placeholder="Volume em ml " value="{{ $product->volume > 0 ? $product->volume : '' }}" min="50" max="1500"></x-dashboard.form-input>
+                    <x-input-error :messages="$errors->get('volume')" class="mt-2" />
+                </x-dashboard.input-container>
+            @endif
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="bairro_id">
                     Categoria
