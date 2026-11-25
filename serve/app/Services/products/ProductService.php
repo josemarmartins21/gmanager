@@ -31,8 +31,8 @@ class ProductService implements ProductInterface
             ];
             
             $product = Product::select($attributes)
-            ->orderByDesc('created_at')
-            ->paginate(6);
+            ->orderBy('name')
+            ->paginate(12);
 
             return $product;
 
