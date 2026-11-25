@@ -28,7 +28,7 @@
                 <button type="submit" class="rounded-xl p-2 text-black bg-white font-bold cursor-pointer active:scale-[0.98] sm:w-52 inline-block sm:inline">
                     Filtrar
                 </button>
-            </form>
+                </form>
         </div>
     
         <div class=" overflow-y-auto h-[250px] dark:bg-[var(--dark-fundo-card)] sm:rounded-[15px]">
