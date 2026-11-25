@@ -1,5 +1,5 @@
+@use('App\Enums\StockMovmentNote')
 @extends('layouts.main')
-
 @section('title', 'GManager - Movimentação de Estoque')
 @section('section', 'Movimentação de Estoque')
 
@@ -73,7 +73,7 @@
                     Quantidade Total
                 </x-dashboard.form-label>
                 
-                <x-dashboard.form-input type="number" name="total_units" id="total_units" placeholder="Quantidade *"></x-dashboard.form-input>
+                <x-dashboard.form-input type="number" name="total_units" id="total_units" placeholder="Quantidade *" value="{{ old('total_units') }}"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('total_units')" class="mt-2" />
             </x-dashboard.input-container>
                 
@@ -101,12 +101,24 @@
                     Nota
                 </x-dashboard.form-label>
 
-                <x-dashboard.form-input-text type="text" name="note" id="note" placeholder="Nota">
+                <x-dashboard.form-input-text :rows="5" type="text" name="note" id="note" placeholder="Nota">
                     {{ old('note') }}
                 </x-dashboard.form-input-text>
 
                 <x-input-error :messages="$errors->get('note')" class="mt-2" />
             </x-dashboard.input-container>
+            
+            <div class="flex items-center">
+                <div class=" flex-1 pt-6 pl-4 grid grid-cols-2">
+                    @foreach (StockMovmentNote::cases() as $item)
+                        <p class="mb-2">
+                            <input class="cursor-pointer" type="checkbox" name="notes[]" id="{{ strtolower($item->name) }}">
+                            <label class="cursor-pointer" for="{{ strtolower($item->name) }}">{{ $item->value }}</label>
+                        </p>
+                    @endforeach
+                    <x-input-error :messages="$errors->get('notes[]')" class="mt-2" />
+                </div>
+            </div>
            
             <x-dashboard.input-container>
               <x-dashboard.form-btn>

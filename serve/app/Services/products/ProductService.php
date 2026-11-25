@@ -2,12 +2,14 @@
 
 namespace App\Services\products;
 
+use App\Exceptions\InvalidProductPriceException;
 use App\Models\Product;
 use App\Services\products\contracts\ProductInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use LogicException;
 
 class ProductService implements ProductInterface
@@ -79,6 +81,8 @@ class ProductService implements ProductInterface
                 'volume' => $data['volume'],
             ]);
 
+        } catch (InvalidProductPriceException $th) {
+            throw new \Exception($th->getMessage());
         } catch (\Throwable $th) {
             Log::error('Erro ao actualizar producto', [
                 'message' => $th->getMessage(),
@@ -92,6 +96,7 @@ class ProductService implements ProductInterface
     public function save($data = []): Product
     {
         try {
+            $this->checkBoxAndProductPrice($data['box_price'], $data['price']);
 
             $data['volume'] = $this->convertMiliToLiters($data['volume'] ?? 0);
 
@@ -106,6 +111,8 @@ class ProductService implements ProductInterface
                 'user_id' => Auth::user()->id,
             ]);
 
+        } catch (InvalidProductPriceException $th) {
+            throw new \Exception($th->getMessage());
         } catch (\Throwable $th) {
             Log::error('Erro ao criar producto', [
                 'message' => $th->getMessage(),
@@ -113,6 +120,11 @@ class ProductService implements ProductInterface
 
             throw new \Exception('Não foi possível guardar o produto. Por favor, tente novamente.');
         }
+    }
+
+    private function checkBoxAndProductPrice(int $boxPrice, int $productPrice): void 
+    {
+        if ($boxPrice < $productPrice) throw new InvalidProductPriceException();
     }
 
     private function convertMiliToLiters(int $qty): float | int

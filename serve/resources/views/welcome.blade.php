@@ -13,7 +13,15 @@
                     <x-dashboard.card-overview>
                         <p>Facturação do mês</p>
                         <h3 class="md:text-3xl"><x-dashboard.price-format :value="$financial['revenue']"/></h3>
-                        <span class="text-zinc-400">{{ Sale::payedThisMonth(true)->count() }} vendas</span>
+                        <p @class([
+                            'text-red-700' => $financial['scalling'] < 0, 
+                            'text-green-700' => $financial['scalling'] > 0
+                        ])
+                        >
+                            {{ $financial['scalling'] < 0 ? 'Decrescimo' : 'Aumento'}} de {{ abs(
+                               (int) number_format($financial['scalling'], 0)
+                            ) }}% 
+                        </p>
                     </x-dashboard.card-overview>
                     
                     <x-dashboard.card-overview>
@@ -23,6 +31,7 @@
                             </p>
                             <h3 class="md:text-3xl">
                                 <x-dashboard.price-format :value="$financial['received']"/>
+
                             </h3>
                         </x-dashboard.card-overview>
                         

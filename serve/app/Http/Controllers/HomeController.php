@@ -52,7 +52,6 @@ class HomeController extends Controller
     private static function financialSummary(): array
     {
        $sales = Sale::query()
-        ->where('total', '<', 25000)
         ->whereMonth('created_at', now()->month)
         ->whereYear('created_at', now()->year)
         ->selectRaw('
@@ -68,10 +67,35 @@ class HomeController extends Controller
         ')
         ->first();
 
+        $saleLastaMonth = Sale::query()
+        ->whereMonth('created_at', now()->subMonth()->month)
+        ->whereYear('created_at', now()->year)
+        ->selectRaw('
+            COALESCE(SUM(total), 0) AS revenue,
+
+            COALESCE(SUM(total_payed), 0) AS received,
+
+            COALESCE(SUM(CASE
+                WHEN status = false
+                THEN total - total_payed
+                ELSE 0
+            END), 0) AS pending
+        ')
+        ->first();
+        
+        $scalling = $sales->revenue - $saleLastaMonth->revenue;
+
+        if ($saleLastaMonth->revenue != 0) {
+            $scalling = ($scalling / $saleLastaMonth->revenue) * 100;
+        } else {
+            $scalling = 100;
+        }
+
         return [
             'revenue' => (float) $sales->revenue,
             'received' => (float) $sales->received,
             'pending' => max(0, (float) $sales->pending),
+            'scalling' => (float) $scalling,
         ];
     }
 

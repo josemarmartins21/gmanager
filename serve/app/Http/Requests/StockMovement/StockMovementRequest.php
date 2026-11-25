@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\StockMovement;
 
+use App\Enums\StockMovmentNote;
 use App\Enums\StockOperations;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -32,7 +33,8 @@ class StockMovementRequest extends FormRequest
             'units_per_box' => 'required_with:box_qty|nullable|integer|min:2|max:150',
             'box_price' => 'required_with:box_qty|nullable|decimal:0,2|gte:800',
             'total_units' => 'required_without:box_qty|nullable|integer|min:1|max:100',
-            'note' => 'required|string|max:300',
+            'note' => 'nullable|string|max:300',
+            'notes' => 'nullable|array',
             'product_id' => 'required|integer|min:1|exists:products,id',
         ];
     }
@@ -47,6 +49,7 @@ class StockMovementRequest extends FormRequest
             'units_per_box' => 'número de unidades por caixa/grade',
             'type' => 'tipo de operação',
             'product_id' => 'producto',
+            'notes[]' => 'nota predefinida',
         ];
     }
 }

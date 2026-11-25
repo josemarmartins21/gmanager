@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use ValueError;
 
 class StockMovementService implements StockMovementInterface
@@ -49,8 +50,11 @@ class StockMovementService implements StockMovementInterface
     public function save($data = []): void
     {
         try {
+            $notes = array_key_exists('notes', $data) ? $data['notes']  : [];
 
-            DB::transaction(function() use ($data) {
+            if (count($notes) > 1) throw new InvalidArgumentException("Apenas uma nota predefinda deve ser selecionada");
+
+            DB::transaction(function() use ($data, $notes) {
                 $product = Product::query()
                 ->lockForUpdate()
                 ->findOrFail($data['product_id']);
@@ -64,6 +68,10 @@ class StockMovementService implements StockMovementInterface
                 $this->updateStock($data['type'], $product, $qty);
 
                 $sufixName = $product->volume < 2 ? ' litro' : 'ml';
+
+                $notes = count($notes)  > 0 ? $notes[0] : '';
+
+                $data['note'] = $data['note'] ?? '' . ' ' . $notes;
 
                 StockMovement::create([
                     'type' => $data['type'],
@@ -89,6 +97,9 @@ class StockMovementService implements StockMovementInterface
 
             });
 
+        } catch (InvalidArgumentException $e) {
+            throw new \Exception($e->getMessage());
+            
         } catch (InsufficientStockException $e) {
             throw new \Exception($e->getMessage());
 
@@ -96,7 +107,7 @@ class StockMovementService implements StockMovementInterface
             throw new \Exception("Não encontrámos o produto solicitado.");
 
         } catch (\Throwable $e) {
-            Log::error("Erro ao excluir uma venda", [
+            Log::error("Erro ao salvar operação de estoque", [
                 'message' => $e->getMessage(),
             ]);
             
