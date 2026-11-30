@@ -97,6 +97,7 @@
                         @csrf
 
                         <button 
+                            @disabled(true)
                             type="submit" 
                             class="text-red-600 cursor-pointer" onclick="return confirm('Tem a certeza que deseja esvaziar a reciclagem?')"
                             title="Excluir Todos os vendas"

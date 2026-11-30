@@ -81,11 +81,11 @@ class SaleRecycle implements RecycleInterface
     {
         try {
 
-            $stockMovment = StockMovmentFactory::create();
+            //$stockMovment = StockMovmentFactory::create();
             $sale = Sale::onlyTrashed()->findOrFail($id);
 
-            DB::transaction(function () use ($sale, $stockMovment): void {
-                $this->restoreStockAfterExclusion($sale, $stockMovment);
+            DB::transaction(function () use ($sale,): void {
+               //$this->restoreStockAfterExclusion($sale, $stockMovment);
 
                 $sale->forceDelete();
             });
@@ -109,10 +109,10 @@ class SaleRecycle implements RecycleInterface
         try {
             $this->hasExcluded();
             
-            $stockMovment = StockMovmentFactory::create();
+            //$stockMovment = StockMovmentFactory::create();
 
-            DB::transaction(function () use ($stockMovment): void {
-                $this->restoreStocksAfterExclusion($stockMovment);
+            DB::transaction(function (): void {
+               // $this->restoreStocksAfterExclusion($stockMovment);
 
                 Sale::onlyTrashed()->forceDelete();
             });
@@ -126,7 +126,7 @@ class SaleRecycle implements RecycleInterface
                 'message' => $e->getMessage(),
             ]);
 
-            throw new \Exception("Não foi passível eliminar todas as vendas registas. Por favor, tente novamente.");
+            throw new \Exception("Não foi passível eliminar todas as vendas registadas. Por favor, tente novamente.");
         }
     }
 
@@ -145,19 +145,28 @@ class SaleRecycle implements RecycleInterface
 
     private function restoreStockAfterExclusion(Sale $sale, StockMovementInterface $stockMovment)
     {
-        foreach ($sale->saleItems as $saleItem) {
-            $product = Product::query()
-                ->lockForUpdate()
-                ->findOrFail($saleItem->product_id);
-                
-            $stockMovment->save([
-                'type' => 'Entrada',
-                'note' => 'Uma venda foi excluida definitivamente',
-                'total_units' => $saleItem->qty,
-                'product_name' => $product->name,
-                'product_id' => $product->id,
-                'user_id' => Auth::user()->id,    
+        try {
+            foreach ($sale->saleItems as $saleItem) {
+                $product = Product::query()
+                    ->lockForUpdate()
+                    ->findOrFail($saleItem->product_id);
+                    
+                $stockMovment->save([
+                    'type' => 'Entrada',
+                    'note' => 'Uma venda foi excluida definitivamente',
+                    'total_units' => $saleItem->qty,
+                    'product_name' => $product->name,
+                    'product_id' => $product->id,
+                    'user_id' => Auth::user()->id,    
+                ]);
+            }
+
+        } catch (ModelNotFoundException $th) {
+            Log::error('Erro no metódo - restoreStockAfterExclusion()', [
+                'message' => $th->getMessage(),
             ]);
+
+            throw new \Exception("Erro ao excluir venda definitivamente. Por favor, tente novamente.");
         }
     }
 
@@ -165,8 +174,10 @@ class SaleRecycle implements RecycleInterface
     {
         $sales = Sale::onlyTrashed()->get();
 
+
         foreach ($sales as $sale) {
             foreach ($sale->saleItems as $saleItem) {
+
                 $product = Product::query()
                 ->lockForUpdate()
                 ->findOrFail($saleItem->product_id);
