@@ -44,9 +44,6 @@ Route::middleware('auth')->group(function() {
         Route::get('stock-movement', [StockMovementExcludedController::class, 'index'])->name('stock-movement-recycle.index');
         Route::post('stock-movement/{id}/restore', [StockMovementExcludedController::class, 'restore'])->name('stock-movement-recycle.restore');
         Route::post('stock-movement/restore-all', [StockMovementExcludedController::class, 'restoreAll'])->name('stock-movement-recycle.restoreAll');
-        Route::post('stock-movement/clean-all', [StockMovementExcludedController::class, 'destroyAll'])->name('stock-movement-recycle.cleanAll');
-        Route::delete('stock-movement/{id}/delete-permanently', [StockMovementExcludedController::class, 'destroy'])
-        ->name('stock-movement-recycle.forceDelete');
     });
     
     Route::prefix('pdfs')->group(function() {

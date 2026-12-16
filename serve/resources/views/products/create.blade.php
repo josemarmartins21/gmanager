@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
-@section('title', 'GManager - Productos')
-@section('section', 'Productos')
+@section('title', 'GManager - Produtos')
+@section('section', 'Produtos')
 
 @section('content')
 <x-dashboard.alert />
@@ -9,7 +9,7 @@
     <section id="index-container">
        <x-dashboard.content class="md:bg-white md:dark:bg-[var(--dark-fundo-card)] md:p-5">
             <x-dashboard.title-form class="pb-3">
-                <x-slot:title>Novo Producto</x-slot:title>
+                <x-slot:title>Novo produto</x-slot:title>
                 <x-slot:disclaimer>
                     Os campos obrigatórios estão marcados com *
                 </x-slot:disclaimer>
@@ -34,7 +34,7 @@
                     Preço
                 </x-dashboard.form-label>
 
-                <x-dashboard.form-input type="number" value="{{ old('price') }}" name="price" id="price" placeholder="Preço do producto *"></x-dashboard.form-input>
+                <x-dashboard.form-input type="number" value="{{ old('price') }}" name="price" id="price" placeholder="Preço do produto *"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('price')" class="mt-2" />
             </x-dashboard.input-container>
            
@@ -43,25 +43,25 @@
                     Preço da Caixa(Grade)
                 </x-dashboard.form-label>
 
-                <x-dashboard.form-input type="number" value="{{ old('box_price') }}" name="box_price" id="box_price" placeholder="Preço da caixa(Grade) *"></x-dashboard.form-input>
+                <x-dashboard.form-input type="number" value="{{ old('box_price') }}" name="box_price" id="box_price" placeholder="Preço da caixa/grade *"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('box_price')" class="mt-2" />
             </x-dashboard.input-container>
 
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="current_stock">
-                    Estoque Actual
+                    Stock Actual
                 </x-dashboard.form-label>
                 
-                <x-dashboard.form-input type="number" value="0" name="current_stock" id="current_stock" placeholder="Preço da caixa(Grade) *" :canotEdit="true"></x-dashboard.form-input>
+                <x-dashboard.form-input type="number" value="0" name="current_stock" id="current_stock" placeholder="Preço da caixa/grade *" :canotEdit="true"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('current_stock')" class="mt-2" />
             </x-dashboard.input-container>
                 
             <x-dashboard.input-container>
                 <x-dashboard.form-label for="min_stock">
-                    Estoque Mínimo
+                    Stock Mínimo
                 </x-dashboard.form-label>
 
-                <x-dashboard.form-input type="number" value="{{ old('min_stock') }}" name="min_stock" id="min_stock" placeholder="Número mínimo de estoque *" min="3"></x-dashboard.form-input>
+                <x-dashboard.form-input type="number" value="{{ old('min_stock') }}" name="min_stock" id="min_stock" placeholder="Número mínimo de stock *" min="3"></x-dashboard.form-input>
                 <x-input-error :messages="$errors->get('min_stock')" class="mt-2" />
             </x-dashboard.input-container>
             
@@ -80,7 +80,7 @@
                 </x-dashboard.form-label>
             
                 <x-dashboard.input-select name="category_id">
-                    <option value="" selected>Selecione uma Categoria *</option>
+                    <option value="" selected>Seleccione uma categoria *</option>
                     @foreach ($categories as $category)
                         <option 
                             value="{{ $category->id }}" 
@@ -95,7 +95,7 @@
             
             <x-dashboard.input-container>
               <x-dashboard.form-btn>
-                    Cadastrar
+                    Registar
                 </x-dashboard.form-btn>
             </x-dashboard.input-container>
             </x-dashboard.form-container>

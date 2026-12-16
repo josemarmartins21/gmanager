@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use LogicException;
 
 class ProductService implements ProductInterface
@@ -70,7 +69,10 @@ class ProductService implements ProductInterface
     {
         try {
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume'] ?? 0);
+            $this->checkBoxAndProductPrice($data['box_price'], $data['price']);
+
+            if ($data['volume'] !== null)
+                $data['volume'] = $this->convertMiliToLiters($data['volume']);
 
             $product->updateOrFail([
                 'name' => Str::ucwords($data['name']),
@@ -98,8 +100,9 @@ class ProductService implements ProductInterface
         try {
             $this->checkBoxAndProductPrice($data['box_price'], $data['price']);
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume'] ?? 0);
-
+            if ($data['volume'] !== null)
+                $data['volume'] = $this->convertMiliToLiters($data['volume']);
+        
             return Product::query()->create([
                 'name' => Str::ucwords($data['name']),
                 'price' => $data['price'],

@@ -6,7 +6,7 @@
 ])
 
 <div class="overflow-x-auto">
-    <div id="raking-container">
+    <div id="raking-container" class="md:h-[360px]"> 
         <div class="border-zinc-300 mb-1 p-1">
             <p class="text-zinc-400"> {{ $description }} </p>
     
@@ -17,18 +17,18 @@
             <form action="{{ route('home') }}" method="GET" class="flex flex-col gap-3"> 
                 @csrf
 
-                <select name="category" class="w-full rounded-xl mr-2">
-                    <option @selected(true)>Selecionar Categoria</option>
+                <select name="category" class="w-full sm:w-52 rounded-xl mr-2">
+                    <option value="" selected>Selecionar Categoria</option>
 
                     @foreach ($categories as $category)
-                        <option value="{{ $category->name }}">{{ $category->name }}</option>
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
                     @endforeach
                 </select>
                     
                 <button type="submit" class="rounded-xl p-2 text-black bg-white font-bold cursor-pointer active:scale-[0.98] sm:w-52 inline-block sm:inline">
                     Filtrar
                 </button>
-                </form>
+            </form>
         </div>
     
         <div class=" overflow-y-auto h-[250px] dark:bg-[var(--dark-fundo-card)] sm:rounded-[15px]">

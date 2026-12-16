@@ -10,7 +10,7 @@
     <section id="index-container">
         <x-dashboard.content>
             <x-dashboard.title-section>
-                Productos
+                Produtos
             </x-dashboard.title-section>
 
             <x-dashboard.cards-container>
@@ -33,9 +33,9 @@
                                     @csrf
                                     
                                     <x-dashboard.card-btn
-                                        class="ver-mais-producto
+                                        class="ver-mais-produto
                                         bg-blue-600"
-                                        onclick="return confirm('Recuperar producto')"
+                                        onclick="return confirm('Recuperar produto')"
                                     >
 
                                         <i class="fa-solid fa-arrows-rotate"></i> Restaurar
@@ -46,7 +46,7 @@
                                     @csrf
 
                                     <x-dashboard.card-btn title="Excluir definitvamente" 
-                                    class="ver-mais-producto 
+                                    class="ver-mais-produto 
                                     bg-red-600"
                                         onclick="return confirm('Tem a certeza que pretende eliminar definitivamente?')"
                                     title="Excluir definitivamente"    
@@ -82,8 +82,8 @@
 
                         <button 
                             type="submit" class="text-blue-600 cursor-pointer" 
-                            onclick="return confirm('Recuperar productos')"
-                            title="Restaurar Productos"
+                            onclick="return confirm('Recuperar produtos')"
+                            title="Restaurar Produtos"
                         >
                             <i class="fa-solid fa-arrows-rotate text-3xl"></i>
                         </button>
@@ -99,7 +99,7 @@
                         <button 
                             type="submit" 
                             class="text-red-600 cursor-pointer" onclick="return confirm('Tem a certeza que deseja esvaziar a reciclagem?')"
-                            title="Excluir Todos os Productos"
+                            title="Excluir Todos os Produtos"
                         >
                             <i class="fa-solid fa-delete-left text-3xl"></i> 
                         </button>

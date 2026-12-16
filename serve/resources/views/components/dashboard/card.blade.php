@@ -8,7 +8,7 @@
     
     <div class="body">{{ $body }}</div>
     
-    <div {{ $attributes->merge(['class' => 'flex items-center flex-wrap justify-between']) }}>
+    <div {{ $attributes->merge(['class' => 'flex items-center flex-wrap justify-end']) }}>
         {{ $footer }}
     </div>
 </div>

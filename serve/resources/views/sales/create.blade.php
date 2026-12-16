@@ -12,11 +12,11 @@
                 <x-dashboard.table>
                     <x-slot:thead>
                         <tr>
-                            <th>Producto</th>
+                            <th>Produto</th>
                             <th>Preço</th>
-                            <th>Qty</th>
+                            <th>Quantidade</th>
                             <th>Subtotal</th>
-                            <th>Ação</th>
+                            <th>Acção</th>
                         </tr>
                     </x-slot:thead>
 
@@ -70,7 +70,7 @@
 
        <div class="md:bg-white md:dark:bg-[var(--dark-fundo-card)] rounded-xl  m-5  lg:m-[0px_10px_0px_10px] md:p-3">
             <x-dashboard.title-form class="pb-3">
-                <x-slot:title>Producto a ser Vendido</x-slot:title>
+                <x-slot:title>Produto a ser Vendido</x-slot:title>
                 <x-slot:disclaimer>
                     Os campos obrigatórios estão marcados com *
                 </x-slot:disclaimer>
@@ -84,11 +84,11 @@
 
                 <x-dashboard.input-container>
                     <x-dashboard.form-label for="product_id">
-                        Producto
+                        Produto
                     </x-dashboard.form-label>
                 
                     <x-dashboard.input-select name="product_id">
-                        <option value="" selected>Selecione um Item *</option>
+                        <option value="" selected>Seleccione um artigo *</option>
                         @foreach ($products as $product)
                             <option 
                                 value="{{ $product->id }}" 
@@ -112,7 +112,7 @@
 
             <x-dashboard.input-container class="mt-5">
                 <button class="rounded-xl p-2  md:text-white bg-blue-600 font-bold cursor-pointer active:scale-[0.98] w-full inline-block sm:inline"  type="submit">
-                    Cadastrar
+                    Registar
                 </button>
             </x-dashboard.input-container>
             </form>

@@ -30,7 +30,7 @@
         <thead>
             <tr>
                 <th>Descrição</th>
-                <th>Estoque Actual</th>
+                <th>Stock Actual</th>
                 <th>Preço Unit.</th>
                 <th>Volume</th>
                 <th>Preço da Caixa</th>
@@ -57,7 +57,7 @@
             @endforeach
 
             <tr class="linha-total">
-                <td colspan="4">Valor Total em Estoque</td>
+                <td colspan="4">Valor Total em Stock</td>
                 <td class="valor-monetario">KZ {{ number_format($totalStockValue, 2, ',', '.') }}Kz</td>
             </tr>
         </tbody>

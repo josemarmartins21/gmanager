@@ -62,29 +62,4 @@ class StockMovementExcludedController extends Controller
             return back()->with('error', $th->getMessage());
         }
     }
-    
-    public function destroy(string $id)
-    {
-        try {
-            $this->hasAuthorization('apagar movimentação de estoque definitivamente');
-            $this->stockMovementRecycle->permanentlyDelete($id);
-
-            return back()->with('success', 'Movimentação de estoque eliminada definitivamente com successo!');
-        } catch (\Exception $th) {
-            return back()->with('error', $th->getMessage());
-        }
-    }
-
-    public function destroyAll()
-    {
-        try {
-            $this->hasAuthorization('apagar todas as movimentações de estoque definitivamente');
-            $this->stockMovementRecycle->cleanAll();
-
-            return back()->with('success', 'Lixeira de movimentações de estoque esvaziada com sucesso!');
-
-        } catch (\Throwable $th) {
-            return back()->with('error', $th->getMessage());
-        }
-    }
 }
