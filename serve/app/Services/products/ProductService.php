@@ -72,7 +72,8 @@ class ProductService implements ProductInterface
 
             $this->checkBoxAndProductPrice($data['box_price'], $data['price']);
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume']);
+            if ($data['volume'] !== null)
+                $data['volume'] = $this->convertMiliToLiters($data['volume']);
 
             $product->updateOrFail([
                 'name' => Str::ucwords($data['name']),
@@ -100,8 +101,9 @@ class ProductService implements ProductInterface
         try {
             $this->checkBoxAndProductPrice($data['box_price'], $data['price']);
 
-            $data['volume'] = $this->convertMiliToLiters($data['volume']);
-
+            if ($data['volume'] !== null)
+                $data['volume'] = $this->convertMiliToLiters($data['volume']);
+        
             return Product::query()->create([
                 'name' => Str::ucwords($data['name']),
                 'price' => $data['price'],

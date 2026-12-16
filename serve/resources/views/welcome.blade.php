@@ -48,7 +48,7 @@
 
         <x-dashboard.fast-checkout>
             <x-dashboard.raking 
-                description="Top 3 productos mais vendidos"
+                description="Top productos mais vendidos"
                 title="Productos dos mês"
                 :items="$topProducts"
                 :categories="$categories"

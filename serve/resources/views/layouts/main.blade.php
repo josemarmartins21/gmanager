@@ -140,7 +140,7 @@
                 </form>
             </div>
     </section>
-    <section id="principal">
+    <section id="principal" class="pb-10">
         @yield('content')
     </section>    
     </main>

@@ -6,7 +6,7 @@
 ])
 
 <div class="overflow-x-auto">
-    <div id="raking-container">
+    <div id="raking-container" class="md:h-[360px]"> 
         <div class="border-zinc-300 mb-1 p-1">
             <p class="text-zinc-400"> {{ $description }} </p>
     
@@ -17,11 +17,11 @@
             <form action="{{ route('home') }}" method="GET" class="flex flex-col gap-3"> 
                 @csrf
 
-                <select name="category" class="w-full rounded-xl mr-2">
-                    <option @selected(true)>Selecionar Categoria</option>
+                <select name="category" class="w-full sm:w-52 rounded-xl mr-2">
+                    <option value="" selected>Selecionar Categoria</option>
 
                     @foreach ($categories as $category)
-                        <option value="{{ $category->name }}">{{ $category->name }}</option>
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
                     @endforeach
                 </select>
                     

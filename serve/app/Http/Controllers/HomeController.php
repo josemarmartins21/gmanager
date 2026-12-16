@@ -22,7 +22,7 @@ class HomeController extends Controller
         ]);
 
         $financial = self::financialSummary();
-        $topProducts = self::topProducts($validated['category'] ?? 'cerveja');
+        $topProducts = self::topProducts($validated['category'] ?? '');
         $this->hasExcludedResources();
 
         $categories = Category::all();
@@ -101,7 +101,11 @@ class HomeController extends Controller
 
     private static function topProducts(string $filter): array
     {
-        $products = Product::query()
+        $products = null;
+        $category = Category::find($filter);
+
+        if ($filter AND $category) {
+            $products = Product::query()
             ->select([
                 'products.id',
                 'products.name',
@@ -111,10 +115,25 @@ class HomeController extends Controller
             ->join('categories', 'categories.id', '=', 'products.category_id')
             ->whereMonth('sale_items.created_at', now()->month)
             ->whereYear('sale_items.created_at', now()->year)
-            ->where('categories.name', $filter)
+            ->where('categories.id', $category->id)
             ->groupBy('products.id', 'products.name')
             ->orderByDesc('total_sold')
             ->get();
+            
+        } else {
+            $products = Product::query()
+                ->select([
+                    'products.id',
+                    'products.name',
+                    DB::raw('SUM(sale_items.qty) as total_sold')
+                ])
+                ->join('sale_items', 'products.id', '=', 'sale_items.product_id')
+                ->whereMonth('sale_items.created_at', now()->month)
+                ->whereYear('sale_items.created_at', now()->year)
+                ->groupBy('products.id', 'products.name')
+                ->orderByDesc('total_sold')
+                ->get();
+        }
 
         $grandTotal = $products->sum('total_sold');
 

@@ -42,14 +42,6 @@
                             </x-slot:body>
     
                             <x-slot:footer>
-                                <x-dashboard.card-btn 
-                                    class="ver-mais-producto 
-                                    bg-blue-600"
-                                >
-                                    Ver Mais
-                                </x-dashboard.card-btn>
-    
-
                                     <x-dashboard.action-btn-container>
                                         <x-dashboard.action-btn 
                                             type="link" 
