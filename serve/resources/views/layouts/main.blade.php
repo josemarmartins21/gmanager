@@ -59,7 +59,7 @@
         aria-hidden="true"
     ></div>
 
-    <main class="principal-container">
+    <main class="principal-container pb-12">
         <section 
             id="side-bar" 
             class="-translate-x-full invisible opacity-0 pointer-events-none lg:translate-x-0 lg:visible lg:opacity-100 lg:pointer-events-auto flex" 
@@ -85,21 +85,21 @@
                         :active="request()->routeIs('products.index') || request()->routeIs('products.create') || request()->routeIs('products.edit') || request()->routeIs('products.show')" 
                     >
                         <i class="fa-solid fa-bag-shopping"></i>
-                        Productos
+                        Produtos
                     </x-dashboard.link-nav>
                     
                     <x-dashboard.link-nav 
                         href="{{ route('stock-movements.index') }}"
                         :active="request()->routeIs('stock-movements.index') || request()->routeIs('stock-movements.create') || request()->routeIs('stock-movements.edit')"
                     >
-                        <i class="fa-solid fa-arrow-trend-up"></i> Gerir Estoque
+                        <i class="fa-solid fa-arrow-trend-up"></i> Gerir Stock
                     </x-dashboard.link-nav>
 
                     @can ('admin') 
                         <x-dashboard.link-nav 
                             href="{{ route('dashboard') }}"
                         >
-                            <i class="fa-solid fa-people-group"></i> Gerir usuários
+                            <i class="fa-solid fa-people-group"></i> Gerir utilizadores
                         </x-dashboard.link-nav>
                     @endcan
                     
@@ -111,10 +111,7 @@
                     >
                         @session ('hasExcludedResources') 
                             <i 
-                                @class([
-                                    'fa-solid fa-trash-can' => session()->get('hasExcludedResources'), 
-                                    'fa-solid fa-trash-can' => ! session()->get('hasExcludedResources'),
-                                ])
+                                class="fa-solid fa-trash-can"
 
                             ></i> Reciclagem
                         @else   

@@ -10,7 +10,7 @@
     <section id="index-container">
         <x-dashboard.content>
             <x-dashboard.title-section>
-                Movimentações de Estoque
+                Movimentações de Stock
             </x-dashboard.title-section>
 
             <x-dashboard.cards-container>
@@ -35,25 +35,10 @@
                                     <x-dashboard.card-btn
                                         class="ver-mais-venda
                                         bg-blue-600"
-                                        onclick="return confirm('Recuperar movimentação de estoque')"
+                                        onclick="return confirm('Recuperar movimentação de stock')"
                                     >
 
                                         <i class="fa-solid fa-arrows-rotate"></i> Restaurar
-                                    </x-dashboard.card-btn>
-                                </form>
-                                
-                                <form method="POST" action="{{ route('stock-movement-recycle.forceDelete', $stockMovement->id) }}">
-                                    @csrf
-
-                                    <x-dashboard.card-btn title="Excluir definitvamente" 
-                                    class="ver-mais-venda 
-                                    bg-red-600"
-                                        onclick="return confirm('Tem a certeza que pretende eliminar definitivamente?')"
-                                    title="Excluir definitivamente"    
-                                    >
-                                     @method('Delete')
-
-                                     <i class="fa-solid fa-delete-left"></i> Excluir def...
                                     </x-dashboard.card-btn>
                                 </form>
                             </x-slot:footer>
@@ -82,26 +67,10 @@
 
                         <button 
                             type="submit" class="text-blue-600 cursor-pointer" 
-                            onclick="return confirm('Recuperar as Movimentações de Estoque')"
-                            title="Restaurar Movimentações de Estoque"
+                            onclick="return confirm('Recuperar as Movimentações de Stock')"
+                            title="Restaurar Movimentações de Stock"
                         >
                             <i class="fa-solid fa-arrows-rotate text-3xl"></i>
-                        </button>
-                    </form>
-                </x-slot:type>
-            </x-dashboard.action-card>
-            
-            <x-dashboard.action-card>
-                <x-slot:type>
-                    <form action="{{ route('stock-movement-recycle.cleanAll') }}" method="post">
-                        @csrf
-
-                        <button 
-                            type="submit" 
-                            class="text-red-600 cursor-pointer" onclick="return confirm('Tem a certeza que deseja esvaziar a reciclagem?')"
-                            title="Excluir Todas as Movimentações de Estoque"
-                        >
-                            <i class="fa-solid fa-delete-left text-3xl"></i> 
                         </button>
                     </form>
                 </x-slot:type>

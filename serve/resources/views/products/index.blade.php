@@ -1,14 +1,14 @@
 @extends('layouts.main')
 
-@section('title', 'GManager - Productos')
-@section('section', 'Productos')
+@section('title', 'GManager - Produtos')
+@section('section', 'Produtos')
 
 @section('content')
     <x-dashboard.alert />
     <section id="index-container">
                <x-dashboard.content>
             <x-dashboard.title-section>
-                Productos
+                Produtos
             </x-dashboard.title-section>
 
             <x-dashboard.cards-container>
@@ -85,7 +85,7 @@
            <x-dashboard.action-card>
                 <x-slot:type>
                     <a  href="{{ route('products.create') }}"
-                    title="Novo Producto"
+                    title="Novo produto"
                 >
                         <i class="fa-solid fa-plus text-3xl"></i>
                     </a>

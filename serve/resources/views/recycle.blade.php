@@ -16,12 +16,12 @@
             <x-dashboard.cards-container>
                     <x-dashboard.card>
                             <x-slot:header>
-                                <h3 class="text-2xl font-semibold">Productos</h3>
+                                <h3 class="text-2xl font-semibold">Produtos</h3>
                             </x-slot:header>
     
                             <x-slot:body>
                                 <p class="text-zinc-400">
-                                    Exitem {{ $product_trashed_qty->count() }} productos excluidos
+                                    Exitem {{ $product_trashed_qty->count() }} produtos eliminados
                                 </p>
                             </x-slot:body>
     
@@ -41,7 +41,7 @@
     
                             <x-slot:body>
                                 <p class="text-zinc-400">
-                                    Exitem {{ $sale_trashed_qty->count() }} vendas excluidas
+                                    Exitem {{ $sale_trashed_qty->count() }} vendas eliminadas
                                 </p>
                             </x-slot:body>
     
@@ -56,12 +56,12 @@
                     
                         <x-dashboard.card>
                             <x-slot:header>
-                                <h3 class="text-2xl font-semibold">Movimentos de Estoque</h3>
+                                <h3 class="text-2xl font-semibold">Movimentos de Stock</h3>
                             </x-slot:header>
     
                             <x-slot:body>
                                 <p class="text-zinc-400">
-                                    Exitem {{ $stock_movement_trashed_qty->count() }} movimentos de estoque excluidos
+                                    Exitem {{ $stock_movement_trashed_qty->count() }} movimentos de stock eliminados
                                 </p>
                             </x-slot:body>
     

@@ -18,7 +18,7 @@
 --}}
 @extends('layouts.pdf-base')
 
-@section('title', 'Movimentações de Estoque')
+@section('title', 'Movimentações de Stock')
 
 @section('details')
     {{ date('d/m/Y') }}
@@ -26,7 +26,7 @@
 
 @section('content')
 
-    <div class="secao-titulo">Estoque Actual</div>
+    <div class="secao-titulo">Stock Actual</div>
 
     <table class="tabela-produtos">
         <thead>
@@ -35,7 +35,7 @@
                 <th>Responsável</th>
                 <th>Tipo de Mov.</th>
                 <th>Total Uni.</th>
-                <th>Nª de Caixas</th>
+                <th>N.º de caixas</th>
                 <th>Preço da Caixa</th>
                 <th>Data</th>
             </tr>
@@ -67,7 +67,7 @@
             @endforeach
 
             <tr class="linha-total">
-                <td colspan="6">Valor Total em Estoque</td>
+                <td colspan="6">Valor Total em Stock</td>
                 <td class="valor-monetario">KZ {{ number_format($totalStockValue, 2, ',', '.') }}Kz</td>
             </tr>
         </tbody>

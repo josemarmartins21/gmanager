@@ -1,7 +1,7 @@
 <section class="space-y-6">
     <header>
         <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Permissões do usuário') }}
+            {{ __('Permissões do utilizador') }}
         </h2>
     </header>
 
@@ -22,7 +22,7 @@
                             
                             <input type="hidden" name="permission" value="{{ $permission->name }}">
 
-                            <x-primary-button onclick="return confirm('Tem a certeza que deseja desassiar o usuário da permissão?')">{{ __('Desassociar') }}</x-primary-button>  
+                            <x-primary-button onclick="return confirm('Tem a certeza que deseja desassiar o utilizador da permissão?')">{{ __('Desassociar') }}</x-primary-button>  
                         </form>
                     </x-app.table-data>
                 </tr>
@@ -53,7 +53,7 @@
                     class="mt-1 block w-3/4"
                     placeholder="{{ __('Criar produto') }}"
                 >
-                    <option value="">Selecione a permissão</option>
+                    <option value="">Seleccione a permissão</option>
                     @foreach ($permissions as $permission)
                         <option value="{{ $permission->name }}" @disabled($user->can($permission->name))>
                             {{ $permission->name }}

@@ -1,15 +1,15 @@
 @use('App\Helpers\DateHelper')
 @extends('layouts.main')
 
-@section('title', 'GManager - Movimentação de Estoque')
-@section('section', 'Gestão de Estoque')
+@section('title', 'GManager - Movimentação de Stock')
+@section('section', 'Gestão de Stock')
 
 <x-dashboard.alert />
 @section('content')
     <section id="index-container">
             <x-dashboard.content>
             <x-dashboard.title-section>
-                Gestor de Estoque
+                Gestão de stock
             </x-dashboard.title-section>
 
             <x-dashboard.main-table class="md:mb-4">
@@ -19,7 +19,7 @@
                             <th>Descrição</th>
                             <th>Tipo de Mov.</th>
                             <th>Total Uni.</th>
-                            <th>Nª de Caixas</th>
+                            <th>N.º de caixas</th>
                             <th>Preço da Caixa</th>
                             <th>Responsável</th>
                             <th colspan="3">Data</th>
@@ -84,7 +84,7 @@
             
             <x-dashboard.action-card>
                 <x-slot:type>
-                    <a href="{{ route('pdfs.download', ['typePdf' => 'cantina-movimentacao-estoque']) }}"
+                    <a href="{{ route('pdfs.download', ['typePdf' => 'cantina-movimentacao-stock']) }}"
                         title="Exportar em PDF"    
                     >
                         <i class="fa-solid fa-file-pdf text-3xl"></i>

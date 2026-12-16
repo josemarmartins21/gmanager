@@ -18,11 +18,15 @@ function abrirModal() {
     if (wantOpen) {
         setBoxPositionToOpen(o)   
         setBoxPositionToOpen(m)
+        document.documentElement.classList.add('overflow-hidden')
+        document.body.classList.add('overflow-hidden')
     }
     
     if (! wantOpen) {
         alternarClass(o) 
         alternarClass(m) 
+        document.documentElement.classList.remove('overflow-hidden')
+        document.body.classList.remove('overflow-hidden')
     } 
 }
 
