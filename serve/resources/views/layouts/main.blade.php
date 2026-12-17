@@ -24,6 +24,14 @@
 
 </head>
 <body id="corpo">
+    <script>
+        if (
+            window.matchMedia('(min-width: 1024px)').matches &&
+            localStorage.getItem('gmanager.sidebar-collapsed') === 'true'
+        ) {
+            document.body.classList.add('sidebar-collapsed');
+        }
+    </script>
     <header>
         <div id="logo">
             <a href="{{ route('home') }}">
@@ -65,15 +73,28 @@
             class="-translate-x-full invisible opacity-0 pointer-events-none lg:translate-x-0 lg:visible lg:opacity-100 lg:pointer-events-auto flex" 
             aria-hidden="true"
         >
-            <nav class="mt-5 md:mt-0">
+            <nav class="mt-5 md:mt-0 flex flex-col w-full">
+                <button
+                    id="sidebar-toggle"
+                    type="button"
+                    class="hidden lg:flex items-center justify-center w-10 h-10 mb-3 rounded-lg text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-700 transition-colors"
+                    aria-label="Comprimir sidebar"
+                    aria-expanded="true"
+                    aria-controls="side-bar"
+                    title="Comprimir sidebar"
+                >
+                    <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
+                </button>
                 <x-dashboard.link-nav-container>
                     <x-dashboard.link-nav href="{{ route('home') }}"
+                        title="Página Inicial"
                         :active="request()->routeIs('home')"
                     >
                         <i class="fa-solid fa-house"></i> Página Inicial
                     </x-dashboard.link-nav>
                     <x-dashboard.link-nav 
                         href="{{ route('sales.index') }}"
+                        title="Vendas"
                         :active="request()->routeIs('sales.index') || request()->routeIs('sales.create') || request()->routeIs('sales.edit')" 
                     >
                         <i class="fa-solid fa-store"></i>
@@ -82,6 +103,7 @@
                     
                     <x-dashboard.link-nav 
                         href="{{ route('products.index') }}"
+                        title="Produtos"
                         :active="request()->routeIs('products.index') || request()->routeIs('products.create') || request()->routeIs('products.edit') || request()->routeIs('products.show')" 
                     >
                         <i class="fa-solid fa-bag-shopping"></i>
@@ -90,6 +112,7 @@
                     
                     <x-dashboard.link-nav 
                         href="{{ route('stock-movements.index') }}"
+                        title="Gerir Stock"
                         :active="request()->routeIs('stock-movements.index') || request()->routeIs('stock-movements.create') || request()->routeIs('stock-movements.edit')"
                     >
                         <i class="fa-solid fa-arrow-trend-up"></i> Gerir Stock
@@ -98,6 +121,7 @@
                     @can ('admin') 
                         <x-dashboard.link-nav 
                             href="{{ route('dashboard') }}"
+                            title="Gerir utilizadores"
                         >
                             <i class="fa-solid fa-people-group"></i> Gerir utilizadores
                         </x-dashboard.link-nav>
@@ -105,6 +129,7 @@
                     
                     <x-dashboard.link-nav 
                         href="{{ route('recycle') }}"
+                        title="{{ session()->has('hasExcludedResources') ? 'Lixo' : 'Reciclagem' }}"
                         :active="request()->routeIs('recycle') || 
                         request()->routeIs('sales-recycle.index') || 
                         request()->routeIs('products-recycle.index') " 
@@ -113,7 +138,7 @@
                             <i 
                                 class="fa-solid fa-trash-can"
 
-                            ></i> Reciclagem
+                            ></i> Lixo
                         @else   
                             <i class="fa-solid fa-trash-can"></i> Reciclagem 
                         @endsession
@@ -129,6 +154,7 @@
                         type="submit" 
                         onclick="return confirm('Tem a certeza que deseja terminar a sessão?')"
                         class="text-4xl"    
+                        title="Sair"
                     >
                         @csrf
 

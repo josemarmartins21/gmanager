@@ -7,14 +7,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuBtn = document.getElementById('menu');
     const menuIcon = document.getElementById('menu-icon');
     const sideBar = document.getElementById('side-bar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
     const backdrop = document.getElementById('menu-backdrop');
     const corpo = document.getElementById('corpo') || document.body;
-
-    if (!menuBtn || !sideBar) return;
 
     let isOpen = false;
     let touchStartX = 0;
     let touchCurrentX = 0;
+    const desktopSidebar = window.matchMedia('(min-width: 1024px)');
+    const sidebarPreferenceKey = 'gmanager.sidebar-collapsed';
+
+    function setSidebarCollapsed(collapsed, persist = false) {
+        const isCollapsed = desktopSidebar.matches && collapsed;
+        corpo.classList.toggle('sidebar-collapsed', isCollapsed);
+
+        if (sidebarToggle) {
+            sidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
+            sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expandir sidebar' : 'Comprimir sidebar');
+            sidebarToggle.setAttribute('title', isCollapsed ? 'Expandir sidebar' : 'Comprimir sidebar');
+            sidebarToggle.querySelector('i')?.classList.toggle('fa-angles-left', !isCollapsed);
+            sidebarToggle.querySelector('i')?.classList.toggle('fa-angles-right', isCollapsed);
+        }
+
+        if (persist) {
+            localStorage.setItem(sidebarPreferenceKey, String(collapsed));
+        }
+    }
+
+    setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === 'true');
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            if (desktopSidebar.matches) {
+                setSidebarCollapsed(!corpo.classList.contains('sidebar-collapsed'), true);
+            }
+        });
+    }
+
+    if (!menuBtn || !sideBar) return;
 
     function openMenu() {
         if (isOpen) return;
@@ -141,6 +171,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Ajuste ao redimensionar a tela (breakpoint desktop 1024px)
     window.addEventListener('resize', () => {
+        setSidebarCollapsed(localStorage.getItem(sidebarPreferenceKey) === 'true');
+
         if (window.innerWidth >= 1024) {
             if (isOpen) {
                 closeMenu();

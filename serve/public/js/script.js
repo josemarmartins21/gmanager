@@ -55,15 +55,17 @@ if (btnTheme) {
 }
 
 function changeMode(tipo) {
+    var corpo = document.getElementById('corpo')
+
     if (tipo == true) {
-        corpo.classList.add('dark')
-        btnTheme.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        if (corpo) corpo.classList.add('dark')
+        if (btnTheme) btnTheme.innerHTML = '<i class="fa-solid fa-sun"></i>';
         return
     } 
 
     if (tipo == false) {
-        corpo.classList.remove('dark')
-        btnTheme.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        if (corpo) corpo.classList.remove('dark')
+        if (btnTheme) btnTheme.innerHTML = '<i class="fa-solid fa-moon"></i>';
         return
     }
 }

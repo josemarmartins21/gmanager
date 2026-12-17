@@ -39,7 +39,7 @@
 
 @layer {
     body {
-        @apply bg-zinc-200 transition dark:bg-[var(--dark-fundo-principal)]  dark:text-white text-[var(--texto)] dark:text-[var(--dark-texto)] h-screen font-[var(--montserrat)] lg:flex lg:flex-col bg-cover bg-no-repeat bg-fixed md:bg-[url('../../public/wallpaper-gmanager/bck-1.jpg')];
+        @apply bg-zinc-200 transition dark:bg-[var(--dark-fundo-principal)]  dark:text-white text-[var(--texto)] dark:text-[var(--dark-texto)] h-screen font-[var(--montserrat)] lg:flex lg:flex-col bg-cover bg-no-repeat bg-fixed md:bg-[url('../../public/wallpaper-gmanager/bck-7.jpg')];
     }
 
     #float-btn, #float-btn-buttom {
@@ -148,6 +148,49 @@
             max-width: none;
         }
 
+        #sidebar-toggle {
+            margin-left: auto;
+        }
+
+        body.sidebar-collapsed main.principal-container {
+            grid-template-columns: 88px minmax(0, 1fr);
+        }
+
+        body.sidebar-collapsed section#side-bar {
+            width: 88px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle {
+            margin-right: auto;
+        }
+
+        body.sidebar-collapsed div#link-container a.link-nav {
+            justify-content: center;
+            gap: 0;
+            font-size: 0;
+        }
+
+        body.sidebar-collapsed div#link-container a.link-nav i {
+            font-size: 20px;
+        }
+
+        body.sidebar-collapsed div#logout-btn {
+            justify-content: center;
+            padding-left: 0;
+            font-size: 0;
+        }
+
+        body.sidebar-collapsed div#logout-btn button {
+            padding: 0;
+            font-size: 0;
+        }
+
+        body.sidebar-collapsed div#logout-btn button i {
+            font-size: 22px;
+        }
+
         main.principal-container > section#principal {
             grid-column: 2;
             min-width: 0;
@@ -163,7 +206,7 @@
     }
 
     .link-active {
-        @apply bg-zinc-300 bg-[var(--destaque)] text-white;
+        @apply bg-zinc-600 text-white;
     }
 
     div#image-account {
